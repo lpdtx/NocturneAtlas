@@ -1,0 +1,270 @@
+/* Nocturne Atlas dashboard UI kit — layout + component styles.
+   Imports the shared tokens. */
+@import url('../../colors_and_type.css');
+
+/* =================== Shell =================== */
+.na-shell {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 20px; gap: 16px; min-width: 1280px;
+  background: rgba(10,11,12,0.6);
+  border-bottom: 1px solid var(--na-hairline);
+  position: relative; z-index: 10;
+}
+.na-shell-left { display: flex; align-items: center; gap: 18px; }
+.na-logo { color: var(--na-fg-0); }
+.na-tabs { display: flex; gap: 4px; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+.na-tab {
+  font-family: var(--na-font-sans); font-size: 14px; font-weight: 400;
+  color: var(--na-fg-2); background: transparent; border: none; cursor: pointer;
+  padding: 8px 16px; border-radius: 999px; transition: all 160ms var(--na-ease-out);
+}
+.na-tab:hover { color: var(--na-fg-0); background: rgba(255,255,255,0.04); }
+.na-tab.on { background: var(--na-graphite); color: var(--na-fg-0); font-weight: 500;
+             box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+.na-shell-right { display: flex; align-items: center; gap: 10px; }
+.na-search { position: relative; display: flex; align-items: center; }
+.na-search > svg { position: absolute; left: 12px; color: var(--na-fg-3); }
+.na-search input {
+  background: var(--na-obsidian); border: 1px solid var(--na-border); border-radius: 999px;
+  padding: 8px 80px 8px 36px; color: var(--na-fg-0); font-family: var(--na-font-sans); font-size: 13px;
+  width: 260px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.na-search input::placeholder { color: var(--na-fg-3); }
+.na-search input:focus { outline: none; border-color: var(--na-border-strong); }
+.na-search .kbd { position: absolute; right: 14px; font-family: var(--na-font-mono); font-size: 10px; color: var(--na-fg-3); }
+.na-iconbtn {
+  background: transparent; border: 1px solid var(--na-border);
+  width: 36px; height: 36px; border-radius: 999px; color: var(--na-fg-1);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: all 160ms var(--na-ease-out); position: relative;
+}
+.na-iconbtn:hover { background: var(--na-graphite); color: var(--na-fg-0); }
+.na-iconbtn-round { width: 32px; height: 32px; }
+.na-badge {
+  position: absolute; top: -2px; right: -2px; width: 16px; height: 16px; border-radius: 999px;
+  background: var(--na-signal); color: var(--na-white); font-size: 10px; display: flex;
+  align-items: center; justify-content: center; border: 2px solid var(--na-void);
+}
+.na-avatar {
+  width: 36px; height: 36px; border-radius: 999px;
+  background: linear-gradient(135deg, #4a4a4a, #2a2a2a); border: 1px solid var(--na-border);
+}
+
+/* =================== Page layout =================== */
+.na-page { display: grid; grid-template-columns: 420px 1fr; height: calc(100vh - 64px); position: relative; min-width: 1280px; }
+.na-rail { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+           background: var(--na-void); border-right: 1px solid var(--na-hairline); }
+.na-canvas { position: relative; overflow: hidden; }
+.na-bottom {
+  position: absolute; left: 0; right: 380px; bottom: 0; padding: 14px 20px 16px;
+  display: grid; grid-template-columns: 2fr 3fr; gap: 14px; z-index: 5;
+}
+
+/* =================== KPI grid =================== */
+.na-kpi-wrap { display: flex; flex-direction: column; gap: 14px; }
+.na-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.na-chip {
+  padding: 8px 16px; border-radius: 999px; background: var(--na-obsidian);
+  border: 1px solid var(--na-border); font-size: 13px; color: var(--na-fg-1);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+.na-chip.on { background: var(--na-graphite); color: var(--na-fg-0); }
+
+.na-kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.na-kpi {
+  border-radius: var(--na-r-md); border: 1px solid var(--na-border);
+  padding: 16px 18px; background: radial-gradient(ellipse 60% 50% at 50% -10%, rgba(255,255,255,0.05), transparent 60%), var(--na-graphite);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.na-kpi-wide { padding: 18px 22px; }
+.na-kpi-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.na-kpi-label { font-size: 13px; color: var(--na-fg-1); display: flex; align-items: center; gap: 8px; }
+.na-dot { width: 18px; height: 18px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
+.na-dot-ok  { background: rgba(124,169,129,0.22); color: var(--na-lichen); }
+.na-dot-err { background: rgba(232,93,74,0.18); color: var(--na-signal); }
+.na-kpi-n {
+  font-weight: 200; font-size: 40px; line-height: 1; letter-spacing: -0.02em;
+  color: var(--na-fg-0); font-variant-numeric: tabular-nums;
+}
+.na-kpi-sub { font-size: 11px; color: var(--na-fg-3); margin-top: 8px; }
+.na-chart { display: block; width: 100%; height: 150px; margin-top: 8px; }
+.na-chart-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--na-fg-3); padding: 0 2px; margin-top: 4px; }
+
+/* =================== Vehicle card =================== */
+.na-vcard {
+  text-align: left; cursor: pointer; border: none; width: 100%;
+  padding: 16px 16px 8px; border-radius: var(--na-r-lg);
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,255,255,0.07), transparent 60%), var(--na-graphite);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09);
+  border: 1px solid var(--na-border);
+  transition: all 180ms var(--na-ease-out);
+  font-family: var(--na-font-sans);
+}
+.na-vcard:hover { background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255,255,255,0.09), transparent 60%), var(--na-slate); }
+.na-vcard.sel { border-color: rgba(255,255,255,0.18); }
+.na-vcard-hd { display: flex; justify-content: space-between; align-items: flex-start; }
+.na-vcard-ttl { font-size: 17px; color: var(--na-fg-0); font-weight: 400; }
+.na-vcard-ts  { font-size: 11px; color: var(--na-fog); margin-top: 2px; font-variant-numeric: tabular-nums; }
+.na-vcard-illust { margin: 12px 0 6px; position: relative; height: 80px;
+                   display: flex; align-items: center; justify-content: center; }
+.na-bus-illust { width: 220px; height: 74px; }
+.na-vcard-code {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  padding: 3px 10px; border-radius: 999px; background: rgba(20,22,25,0.92);
+  color: var(--na-fg-1); font-family: var(--na-font-mono); font-size: 11px;
+  border: 1px solid var(--na-border);
+}
+.na-vcard-meta { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 2px; }
+.na-pill {
+  border: 1px solid rgba(255,255,255,0.10); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; color: var(--na-fg-1);
+}
+.na-pill-online { color: var(--na-fg-1); }
+.na-vcard-icons { display: flex; gap: 12px; color: var(--na-fog); font-size: 11px; align-items: center; }
+.na-vcard-icons span { display: flex; align-items: center; gap: 4px; }
+.na-vcard-map { margin-top: 10px; height: 68px; border-radius: 10px; position: relative; overflow: hidden;
+                background: #0a0b0c; border: 1px solid var(--na-hairline); }
+.na-vcard-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.na-vcard-tm { position: absolute; bottom: 6px; font-size: 10px; color: var(--na-fg-2); font-variant-numeric: tabular-nums; }
+.na-vcard-tm-l { left: 10px; } .na-vcard-tm-r { right: 10px; }
+
+.na-vrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* =================== Map canvas =================== */
+.na-map { position: absolute; inset: 0; overflow: hidden; background: #000; }
+.na-map-img {
+  position: absolute; inset: 0;
+  background: url('../../assets/map-satellite.jpg') center/cover no-repeat;
+  filter: brightness(0.55) saturate(0.75) contrast(1.05);
+}
+.na-map-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, transparent 40%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+.na-map-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.75;}
+.na-map-title {
+  position: absolute; top: 32px; left: 36px;
+  font-size: 34px; font-weight: 300; color: var(--na-fg-0);
+  letter-spacing: -0.01em; margin: 0; white-space: nowrap;
+}
+.na-map-sub { position: absolute; top: 82px; left: 36px; display: flex; gap: 10px; }
+.na-seg {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(18,20,22,0.6); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--na-fg-0); font-size: 13px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* =================== Glass panels =================== */
+.na-glass-tt {
+  position: absolute; transform: rotate(-4deg);
+  width: 260px; padding: 18px 20px; border-radius: 20px;
+  background: rgba(18,20,22,0.45);
+  border: 1px solid rgba(255,255,255,0.10);
+  backdrop-filter: blur(24px) saturate(120%);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
+  color: var(--na-fg-0);
+}
+.na-glass-hd { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+.na-glass-sub { font-size: 13px; color: var(--na-mist); margin-top: 2px; }
+.na-glass-num { font-size: 42px; font-weight: 200; letter-spacing: -0.02em; margin-top: 28px;
+                font-variant-numeric: tabular-nums; }
+.na-unit-l { font-size: 16px; color: var(--na-mist); margin-left: 4px; font-weight: 300; }
+
+/* =================== Alert panel =================== */
+.na-alert-panel {
+  position: absolute; top: 28px; right: 28px; width: 340px; max-height: calc(100% - 260px); overflow-y: auto;
+  padding: 20px; border-radius: 20px; z-index: 6;
+  background: rgba(48,20,18,0.72);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.10);
+  backdrop-filter: blur(24px) saturate(120%);
+  color: var(--na-fg-0);
+}
+.na-alert-hd {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 17px; cursor: pointer;
+}
+.na-dim { color: var(--na-fog); }
+.na-alert-group { margin-top: 14px; }
+.na-alert-group-hd {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; color: var(--na-fg-1); margin-bottom: 10px;
+}
+.na-alert-item { border-top: 1px solid rgba(255,255,255,0.07); padding: 12px 0 4px; }
+.na-alert-item:first-of-type { border-top: none; padding-top: 6px; }
+.na-alert-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.na-badge-red {
+  width: 20px; height: 20px; border-radius: 999px; background: var(--na-signal);
+  color: var(--na-white); font-size: 11px; display: inline-flex;
+  align-items: center; justify-content: center; flex: 0 0 20px; margin-top: 2px;
+}
+.na-alert-body { flex: 1; }
+.na-alert-ttl { font-size: 14px; color: var(--na-fg-0); }
+.na-alert-ago { font-size: 11px; color: var(--na-fog); margin-top: 2px; }
+.na-alert-detail { margin-top: 8px; padding-left: 32px; }
+.na-alert-sublbl { font-size: 12px; color: var(--na-mist); margin-bottom: 8px; }
+.na-alert-station { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 10px; margin-bottom: 8px; }
+.na-alert-station > div:first-child { font-size: 13px; color: var(--na-fg-0); }
+.na-alert-rec { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; color: var(--na-fg-0); }
+
+/* =================== Schedule Offset =================== */
+.na-so-card {
+  position: relative; padding: 18px 20px; border-radius: var(--na-r-md);
+  background: var(--na-graphite); border: 1px solid var(--na-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); color: var(--na-fg-0);
+}
+.na-so-ctrls { position: absolute; top: -44px; left: 0; display: flex; gap: 8px; }
+.na-so-title { font-size: 14px; color: var(--na-fg-0); display: flex; align-items: center; }
+.na-so-avg { display: flex; align-items: baseline; margin-top: 6px; }
+.na-so-table { margin-top: 14px; }
+.na-so-head, .na-so-row {
+  display: grid; grid-template-columns: 110px repeat(5, 1fr); gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.na-so-head { font-size: 11px; color: var(--na-fog); padding-bottom: 8px; border-bottom: 1px solid var(--na-hairline); }
+.na-so-row { padding: 8px 0; align-items: center; }
+.na-so-bus { display: flex; align-items: center; gap: 8px; }
+.na-so-tag {
+  width: 20px; height: 20px; border-radius: 999px; background: var(--na-obsidian);
+  border: 1px solid var(--na-border); font-size: 11px; display: inline-flex;
+  align-items: center; justify-content: center; color: var(--na-fg-2);
+}
+.na-so-cell {
+  display: flex; flex-direction: column; gap: 2px; font-size: 12px;
+  color: var(--na-fg-1); align-items: flex-start;
+}
+.na-so-cell.ember { color: var(--na-ember); }
+.na-so-cell span { display: flex; align-items: center; gap: 4px; }
+.na-so-spark { width: 60px; height: 16px; opacity: 0.8; }
+
+/* =================== Passenger volume =================== */
+.na-pv-card {
+  position: relative; padding: 18px 20px 14px; border-radius: var(--na-r-md);
+  background: var(--na-graphite); border: 1px solid var(--na-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); color: var(--na-fg-0);
+}
+.na-pv-hd { display: flex; justify-content: space-between; align-items: center; }
+.na-pv-title { font-size: 14px; color: var(--na-fg-0); }
+.na-pv-hero { display: flex; align-items: baseline; gap: 12px; margin-top: 4px; }
+.na-pv-n { font-size: 46px; font-weight: 200; letter-spacing: -0.02em; line-height: 1;
+           color: var(--na-fg-0); font-variant-numeric: tabular-nums; }
+.na-pv-unit { font-size: 13px; color: var(--na-fog); }
+.na-pv-strip { position: relative; margin-top: 10px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+               border-top: 1px dashed rgba(255,255,255,0.08); padding-top: 16px; }
+.na-pv-bucket { position: relative; height: 64px; }
+.na-pv-spark { position: absolute; inset: 0; width: 100%; height: 100%; }
+.na-pv-baseline { position: absolute; left: 0; right: 0; top: 40%; height: 1px; opacity: 0.9; }
+.na-pv-val { position: absolute; left: 4px; top: calc(40% - 18px); font-size: 13px; font-variant-numeric: tabular-nums; }
+.na-pv-delta { position: absolute; left: 4px; top: calc(40% + 4px); font-size: 11px; font-variant-numeric: tabular-nums; }
+.na-pv-axis {
+  position: absolute; right: -4px; top: -4px; bottom: 0; display: flex; flex-direction: column;
+  justify-content: space-between; font-size: 10px; color: var(--na-fog);
+}
+
+/* =================== Scrollbar =================== */
+.na-rail::-webkit-scrollbar { width: 6px; }
+.na-rail::-webkit-scrollbar-thumb { background: var(--na-iron); border-radius: 3px; }
